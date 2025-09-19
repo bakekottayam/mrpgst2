@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MRP Recalculation Tool</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: auto; padding: 20px; }
+    input, button { width: 100%; padding: 10px; margin: 5px 0; font-size: 1rem; }
+    .result { background: #e7ffe7; padding: 10px; margin-top: 10px; font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h2>MRP Recalculation Tool</h2>
+  <label>Current MRP (including old tax):</label>
+  <input type="number" id="a" step="0.01" required>
+
+  <label>Current tax rate (%):</label>
+  <input type="number" id="b" step="0.01" required>
+
+  <label>New tax rate (%):</label>
+  <input type="number" id="c" step="0.01" required>
+
+  <button onclick="calculate()">Calculate New MRP</button>
+
+  <div id="result" class="result"></div>
+
+  <script>
+    function calculate() {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      const c = parseFloat(document.getElementById('c').value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0) {
+        document.getElementById('result').textContent = "Please enter valid positive numbers.";
+        return;
+      }
+
+      const basePrice = a / (1 + b / 100);
+      const newMRP = basePrice * (1 + c / 100);
+      const roundedMRP = Math.round(newMRP); // 0 decimal points
+
+      document.getElementById('result').textContent =
+        `New MRP including ${c}% tax = ${roundedMRP}`;
+    }
+  </script>
+</body>
+</html>
